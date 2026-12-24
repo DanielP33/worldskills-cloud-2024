@@ -11,7 +11,7 @@
 | `lb-public` | us-east-1 | `pdl-vpc` | Internet-facing | Internet + `cli.angra.local` → `www.enta.pt` |
 | `lb-private` | us-west-2 | `angra-vpc` | Internal | Both clients → `intranet.angra.local` |
 
-All load balancers are **Network Load Balancers** (NLB). Target type is **IP addresses** for all target groups.
+All load balancers in this guide are **Network Load Balancers** (NLB). Target type is **IP addresses** for all target groups. The public ENTA NLB's recorded targets are gateway addresses/ports, unlike the private NLB's direct DMZ targets; downstream gateway-to-backend forwarding must be independently checked in a reproduced lab.
 
 ---
 
@@ -315,7 +315,9 @@ After all load balancers are created, create CNAME records pointing to each NLB'
 | Record | Type | Value |
 |--------|------|-------|
 | `www.enta.pt` | CNAME | `lb-public` DNS name |
-| `www.enta.pt` (internal) | CNAME | `lb-private` DNS name |
+| `www.enta.pt` (internal, separate DNS view required) | CNAME | `lb-private` DNS name |
+
+The separate private/public target records above express intended client-specific resolution. Do not add two same-name **simple** CNAMEs to the same hosted zone and expect client-specific routing. See [DNS reproduction caveats](route53-setup.md#hosted-zone--pt); the original notes do not preserve how the two DNS views were reconciled.
 
 **us-west-2 (angra-vpc hosted zone):**
 

@@ -33,14 +33,14 @@ Create parameter group.
 | Setting | Value |
 |---------|-------|
 | Engine | MySQL |
-| Template | Free Tier |
+| Template | Lab-appropriate template (historical selection: Free Tier; verify current eligibility and pricing) |
 | DB instance identifier | `northwind` |
 | Master username | `root` |
-| Master password | `Passw0rd` |
+| Master password | Generate a unique strong password; store it securely |
 | Public access | **Yes** |
 | DB parameter group | `northwind` |
 
-Leave all other settings at their defaults and create the database.
+The remaining settings were left at defaults for the competition. For a new lab, review cost and encryption, backup and access settings before creation. Public access was competition-specific; prefer a private database connected through approved private routing in a real deployment. Never commit or reuse the historical lab password. If it was reused elsewhere, rotate it.
 
 > RDS takes several minutes to provision. Launch it early and let it run in the background — see [`execution-order.md`](execution-order.md).
 
@@ -74,13 +74,13 @@ From any machine with MySQL client access:
 
 ```bash
 mysql -h <RDS_ENDPOINT> -u root -p
-# Enter: Passw0rd
+# Enter the generated password when prompted
 ```
 
 Then load the Northwind schema:
 
 ```bash
-mysql -h <RDS_ENDPOINT> -u root -pPassw0rd < Northwind.sql
+mysql -h <RDS_ENDPOINT> -u root -p < Northwind.sql
 ```
 
 The Northwind schema is available at:
@@ -109,7 +109,7 @@ Both `cli.pdl.local` and `cli.angra.local` must have MySQL Workbench installed a
 | Hostname | RDS endpoint (from AWS console) |
 | Port | `3306` |
 | Username | `root` |
-| Password | `Passw0rd` |
+| Password | Use a unique password from a secure store |
 | Default schema | `northwind` |
 
 After configuring the connection, verify it works by running a simple query:

@@ -7,7 +7,7 @@
 
 Create three VPCs — two in `us-east-1` and one in `us-west-2`. Use the **VPC and more** creation wizard so subnets, route tables, and the S3 gateway endpoint are created automatically.
 
-> Optionally rename any pre-existing default VPCs to `DEFAULT VPC` to avoid confusion.
+> Do not modify pre-existing VPCs to reproduce the lab. Read the [reproduction notes](reproduction-notes.md) before provisioning.
 
 ---
 
@@ -187,7 +187,7 @@ After launch, allocate and associate an **Elastic IP** to the public interface.
 | Volume | 30 GiB |
 | IAM Instance Profile | `LabInstanceProfile` |
 
-Assign an **Elastic IP** after launch.
+The original notes call for an Elastic IP, but an address allocation alone does not create Internet routing. Do not assign public IPs to isolated private workloads in a new lab unless explicitly required and validated against the isolation policy.
 
 ---
 
@@ -295,9 +295,7 @@ Once the VPC peering connection is established and accepted, add the following r
 
 ### `pdl-rtb-public` (us-east-1)
 
-| Destination | Target |
-|-------------|--------|
-| `172.16.128.0/20` | VPC Peering Connection |
+The original notes include a peering route to `172.16.128.0/20` in the public route table, but the stated scoring requirement limits cross-region reachability to PRIVATE-NET-1. Do not reproduce an extra public-subnet route without confirming the intended policy. A rebuilt strictly isolated lab should restrict peering routes to the required private subnets.
 
 ### `pdl-rtb-private1` (us-east-1)
 
@@ -323,24 +321,8 @@ If pings between `PRIVATE-NET-1` on each side are not working, check the followi
 
 1. **VPC Peering status** — confirm the connection shows `Active` in both regions
 2. **Route tables** — verify routes are present and pointing to the correct peering connection ID in both directions
-3. **Security groups** — confirm both instances allow ICMP (or All Traffic) from the remote RFC1918 range
-4. **IP forwarding on `srv.pdl.local`** — if traffic is routing through the NAT server, IP forwarding must be enabled:
-   ```bash
-   sudo sysctl -w net.ipv4.ip_forward=1
-   # Make it persistent:
-   echo "net.ipv4.ip_forward = 1" | sudo tee -a /etc/sysctl.conf
-   sudo sysctl -p
-   ```
-5. **iptables on `srv.pdl.local`** — if NAT rules are interfering, check the FORWARD chain:
-   ```bash
-   sudo iptables -L FORWARD -v -n
-   sudo iptables -t nat -L -v -n
-   ```
-   If needed, allow forwarding between the two private ranges explicitly:
-   ```bash
-   sudo iptables -I FORWARD -s 10.0.8.0/24 -d 172.16.128.0/20 -j ACCEPT
-   sudo iptables -I FORWARD -s 172.16.128.0/20 -d 10.0.8.0/24 -j ACCEPT
-   ```
+3. **Security groups** — confirm both instances allow the required ICMP traffic from the specific intended peer subnet
+4. **Inspect host-level routing separately** — direct VPC peering does not need a NAT instance or transit through another VPC. Check whether a client has a separate route through a gateway instance; do not broaden gateway firewall rules or enable IP forwarding simply to fix a direct peering route. See [AWS VPC peering behavior](https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html).
 
 ---
 

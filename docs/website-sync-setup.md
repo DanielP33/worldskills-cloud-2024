@@ -12,7 +12,7 @@ dmzwin  ──► S3 bucket ──► dmzlux
 dmzlux  ──► S3 bucket ──► dmzwin
 ```
 
-Each machine runs a sync script on a schedule — pushing its local changes to S3 and pulling any changes from S3. This means either machine can be updated and the other will reflect those changes within one cron/task cycle.
+Each machine runs a sync script on a schedule — pushing its local changes to S3 and pulling any changes from S3. The intended lab behavior is that a change can propagate to the other machine over subsequent scheduled runs. The polling interval alone does not guarantee end-to-end delay; transfers, scheduler timing and failures affect it. Two-way `aws s3 sync` is not conflict resolution, and these commands do not propagate deletions because `--delete` is intentionally omitted. A production design should use a defined source of truth or explicit conflict handling.
 
 Two S3 buckets are used — one per web root (HTTP and HTTPS roots are kept separate).
 
@@ -157,7 +157,7 @@ Replace `your-http-bucket` and `your-https-bucket` with your actual S3 bucket na
 ### 4. Make the script executable
 
 ```bash
-chmod +x /usr/local/bin/sync-websites
+sudo chmod +x /usr/local/bin/sync-websites
 ```
 
 ### 5. Schedule with cron
@@ -172,7 +172,7 @@ Add the following line:
 */3 * * * * /usr/local/bin/sync-websites
 ```
 
-This runs the sync every 3 minutes, well within the 5-minute maximum lag requirement.
+The scheduler attempts a run every 3 minutes; separately measure whether actual propagation meets the 5-minute target.
 
 ---
 
@@ -180,12 +180,16 @@ This runs the sync every 3 minutes, well within the 5-minute maximum lag require
 
 To test manually before relying on the schedule:
 
-```bash
-# Linux
-/usr/local/bin/sync-websites
+**Linux:**
 
-# Windows (PowerShell)
+```bash
+/usr/local/bin/sync-websites
+```
+
+**Windows (PowerShell):**
+
+```powershell
 & "C:\Users\Administrator\Desktop\sync-websites.ps1"
 ```
 
-Create a test file on one machine and verify it appears on the other within 3 minutes. Check `/var/log/syslog` on Linux for the `logger` output to confirm the script is running on schedule.
+Create a test file on one machine and verify the observed end-to-end delay against the original 5-minute target. Check `/var/log/syslog` on Linux for the `logger` output to confirm the script is running on schedule.

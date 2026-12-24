@@ -22,10 +22,10 @@ The routing tables for `PRIVATE-NET-1` on both `pdl-vpc` and `angra-vpc` deliber
 
 This was a hard competition requirement, but it's also correct security practice:
 - Internal servers in PRIVATE-NET-1 have no direct internet exposure
-- The only allowed traffic is the explicitly scoped peering route
+- Cross-region traffic is limited to the explicitly scoped peering route; same-VPC traffic uses local routes
 - Internet access for these machines is not needed — they serve internal workloads only
 
-Any default route in these tables would have resulted in zero points for all cross-region criteria — and would also represent a real security misconfiguration in production.
+Any default route in these tables would have resulted in zero points for all cross-region criteria. Production routing requirements depend on the threat model and may include controlled egress; the competition's no-default-route rule is a strict lab constraint.
 
 ---
 
@@ -47,7 +47,7 @@ A **step scaling policy** was used for the Auto Scaling Group rather than target
 
 The competition specified exact thresholds (CPU < 50 → 1 instance, 50–75 → 2, ≥75 → 3) which map directly to step scaling. Target tracking aims for a target value and manages scaling automatically — it wouldn't give the precise, deterministic behaviour required here.
 
-Step scaling also makes the scale-in logic explicit: the same CPU thresholds apply in reverse, with the last-added instance being the first removed.
+Step scaling also makes the intended capacity bands explicit in reverse. The `NewestInstance` termination policy expresses a preference rather than a guarantee of globally newest-first removal; availability-zone balancing and instance eligibility also matter.
 
 ---
 
@@ -84,7 +84,7 @@ All security groups follow a default-deny posture with explicit allow rules only
 - RFC1918 blocks (`10.0.0.0/8`, `172.16.0.0/12`) treated as trusted for internal traffic
 - `srv.pdl.local` and `srv.angra.local` act as SSH/RDP jump hosts — single public IP exposure point per site
 
-The competition required only the minimum necessary security group configuration. However, I chose to go further and harden both the security groups and the Windows Firewall rules beyond what was required, applying a strict least-privilege approach — allowing only the specific protocols, ports, and sources needed for each service (FTP, HTTP, HTTPS, RDP, SSH). This did not contribute additional points to the score, but it was a deliberate personal challenge to apply production-grade security practices within a competition environment.
+The competition required only the minimum necessary security group configuration. However, I chose to go further and harden both the security groups and the Windows Firewall rules beyond what was required, aiming to limit access to the protocols, ports, and sources needed for each service (FTP, HTTP, HTTPS, RDP, SSH). This did not contribute additional points to the score, but it was a deliberate personal challenge to apply defense-in-depth within a competition environment. The documented broad RFC1918 security-group rules are not a production least-privilege policy; a real deployment should narrow them further.
 
 ---
 
