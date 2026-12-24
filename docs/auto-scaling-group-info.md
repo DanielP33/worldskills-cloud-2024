@@ -69,8 +69,10 @@ yum install -y stress-ng
 ### Scale-In (same thresholds, reverse logic)
 | Condition | Action |
 |-----------|--------|
-| CPUUtilization drops below 75% | Remove 1 (most recently added first) |
-| CPUUtilization drops below 50% | Remove 1 (back to 1 instance) |
+| 50% ≤ CPUUtilization < 75% | Desired capacity 2 |
+| CPUUtilization < 50% | Desired capacity 1 |
+
+The original intended bands represent desired capacity, not relative step-adjustment API intervals. `NewestInstance` is a termination-policy preference, subject to Availability Zone balancing and eligibility. See [setup notes](auto-scaling-group-setup.md#step-9--create-step-scaling-policies).
 
 ## Network Load Balancer
 

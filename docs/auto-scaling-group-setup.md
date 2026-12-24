@@ -302,8 +302,10 @@ Steps:
 Steps:
 | Condition | Action |
 |-----------|--------|
-| 49 < CPUUtilization ≤ 75 | Set to **2** capacity units |
-| −∞ < CPUUtilization ≤ 49 | Set to **1** capacity unit |
+| 50 ≤ CPUUtilization < 75 | Set to **2** capacity units (desired band) |
+| CPUUtilization < 50 | Set to **1** capacity unit (desired band) |
+
+These are the contest's intended absolute metric bands, not copy-paste API step intervals. The original integer-rounded scale-in table was ambiguous for fractional CPU values below 50%. For a new build, use `ExactCapacity` and verify the configured [step-adjustment bounds](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_StepAdjustment.html) relative to each alarm threshold (particularly exact boundary values and overlapping alarm behavior). The cloud alarm configuration itself has not been re-executed.
 
 ---
 
@@ -315,13 +317,13 @@ Find **Termination policies**:
 - Policy: **Newest Instance**
 - Default instance warmup / cooldown: **60 seconds**
 
-This ensures the most recently launched instance is always the first to be terminated on scale-in.
+This expresses the desired preference for newer instances, but ASG also balances Availability Zones and applies eligibility constraints. See [AWS termination policies](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-termination-policies.html); verify the actual terminated instance in scaling activity rather than assuming a globally newest-first order.
 
 ---
 
 ## Step 11 — Validate
 
-Start the **base instance** and SSH in to run load tests.
+Connect to an authorised disposable **running ASG member instance** (not the separate base AMI-building instance). Load generated on the base instance does not contribute to the ASG metric.
 
 ### Simulate CPU load
 ```bash
@@ -333,7 +335,7 @@ stress-ng -c 0 -l 70 --aggressive
 
 ### HTTP load test
 ```bash
-ab -c 100 -n 500 -r http://<LOAD_BALANCER_DNS>/
+ab -c 100 -n 500 -r https://YOUR_LAB_WEB_HOST/
 ```
 
 ### Verify in browser
@@ -343,7 +345,7 @@ Resolve `www.nacional.pt` within the isolated lab DNS to the NLB and open it usi
 Monitor scaling activity under:
 **CloudWatch → EC2 → Auto Scaling Group → CPUUtilization**
 
-Expect scale-out within ~2 minutes (1-minute CloudWatch metric + 60s warmup).
+Observe the measured group-average CPU and scaling activities. A 1-minute metric and 60-second warmup are settings, not a guarantee of launch timing or capacity at a particular instant.
 
 ---
 

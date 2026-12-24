@@ -12,7 +12,7 @@ Two private hosted zones handle all internal DNS resolution across the infrastru
 | `pt` | Private | Public-facing domain names (`www.enta.pt`, `www.eppv.pt`, `www.nacional.pt`) |
 | `local` | Private | Internal hostnames (`*.pdl.local`, `*.angra.local`, `intranet.angra.local`) |
 
-Both zones are associated with all three VPCs so that every machine in the infrastructure can resolve every name.
+The competition notes associate these zones with all three VPCs. A broad private hosted zone such as `pt` may shadow real public records inside those VPCs. Use an isolated, authorised lab namespace for a new build. See [private zone considerations](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html).
 
 ---
 
@@ -68,10 +68,12 @@ All records use **Simple routing** and a TTL of **300 seconds**.
 | Record name | Type | Value |
 |-------------|------|-------|
 | `www.enta.pt` | CNAME | DNS name of `lb-public` (pdl-vpc) |
-| `www.eppv.pt` | A | `172.16.144.100` (`srv.angra.local` public interface) |
+| `www.eppv.pt` | A | `172.16.144.100` (`srv.angra.local` PRIVATE-2 interface; check routing from each intended client) |
 | `www.nacional.pt` | CNAME | DNS name of the ASG NLB (`web-vpc`) |
 
-> For `www.enta.pt`, the value is the full NLB DNS name, e.g. `lb-8c07c39929ca35d4.elb.us-east-1.amazonaws.com`
+> For `www.enta.pt`, use the actual NLB DNS name from your isolated lab, not a historical endpoint.
+
+The [load-balancer guide](load-balancer-setup.md#dns--route-53) documents an additional internal NLB for the same name. This shared private zone with one simple CNAME cannot by itself return different simple values to different VPCs. For a new build, explicitly design distinct DNS names or separate private DNS views with non-overlapping VPC associations, then verify both clients' answers. The exact competition-time split-horizon mechanism is not preserved in the notes.
 
 ---
 

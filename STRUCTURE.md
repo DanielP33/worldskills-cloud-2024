@@ -5,6 +5,9 @@ worldskills-cloud-2024/
 │
 ├── README.md                                     ← Start here — architecture overview and infrastructure map
 │
+├── assets/
+│   └── worldskills-hero.svg                      ← Accessible championship artwork
+│
 ├── diagrams/
 │   └── rework.jpg                                ← Revised/annotated topology
 │
@@ -27,9 +30,12 @@ worldskills-cloud-2024/
 │   ├── intralux.angra.local-vsftpd.md            ← vsftpd config — intranet FTP server (angra-vpc PRIVATE-1)
 │   └── srv.angra.local-nginx.md                  ← Nginx config — public web server for www.eppv.pt
 │
-└── scripts/
-    ├── stress-test.sh                            ← CPU load simulation for ASG scaling tests
-    └── route-check.sh                            ← Connectivity matrix validation from cli.pdl.local
+├── scripts/
+│   ├── stress-test.sh                            ← CPU load simulation for ASG scaling tests
+│   └── route-check.sh                            ← Connectivity matrix validation from cli.pdl.local
+│
+└── tests/
+    └── test_helpers.py                            ← Offline mock regression tests for helper scripts
 ```
 
 ---

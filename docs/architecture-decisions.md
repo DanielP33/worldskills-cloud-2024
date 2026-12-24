@@ -47,7 +47,7 @@ A **step scaling policy** was used for the Auto Scaling Group rather than target
 
 The competition specified exact thresholds (CPU < 50 → 1 instance, 50–75 → 2, ≥75 → 3) which map directly to step scaling. Target tracking aims for a target value and manages scaling automatically — it wouldn't give the precise, deterministic behaviour required here.
 
-Step scaling also makes the scale-in logic explicit: the same CPU thresholds apply in reverse, with the last-added instance being the first removed.
+Step scaling also makes the intended capacity bands explicit in reverse. The `NewestInstance` termination policy expresses a preference rather than a guarantee of globally newest-first removal; availability-zone balancing and instance eligibility also matter.
 
 ---
 

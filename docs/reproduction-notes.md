@@ -27,9 +27,13 @@ Current rates, account credits and Free Tier eligibility vary. Even small or idl
 1. Inspect route tables and security groups in both regions. Confirm the explicitly scoped peering prefixes and test required application traffic as well as positive and negative ICMP cases.
 2. Follow the [execution checklist](execution-order.md) for S3 upload notifications, Northwind database access, DNS, service reachability and web-root synchronisation.
 3. Test the HTTPS hostname and redirect as an actual client would. The original NLB setup notes mix network and application listener concepts; the [reproduction guidance](auto-scaling-group-setup.md#step-7--configure-the-load-balancer) distinguishes them.
-4. Use [route-check.sh](../scripts/route-check.sh) from the intended sandbox host; compare the output to the actual assigned IPs. The script prints results but is not a CI test and does not reliably communicate failed checks with an exit status. The historical NAT check is conditional on the actual host routing and required isolation.
+4. Use [route-check.sh](../scripts/route-check.sh) from the intended sandbox host; compare the output to the actual assigned IPs. The helper reports non-zero exit status for a mismatch or ping execution error, while no Internet expectation is assumed by default. Use `--expect-internet` or `--expect-no-internet` only after confirming the intended host routing policy. The original lab's NAT expectation is conditional on the actual routing and required isolation.
 5. Run [stress-test.sh](../scripts/stress-test.sh) only on an isolated lab instance with capacity and spend limits. The helper is deliberately load-generating and runs until stopped; monitor scaling and stop it manually after the test. Verify with actual CloudWatch metrics and ASG activities rather than assuming a requested CPU load guarantees a scale-out result.
 6. Record outcomes, timestamps, resource names and any deviations; do not publish secrets or account-specific access details.
+
+### Offline regression tests
+
+From the repository root, run `python3 -m unittest discover -s tests -v`. The suite checks Bash syntax, route-check pass/fail/error handling and argument handling, and CPU load helper validation/exit propagation using mock commands. It never sends real pings, runs stress-ng, accesses AWS or validates the historical deployment.
 
 The reported championship result and documented evaluation are historical. The repository's checklists and scripts are reproduction aids, not a captured set of current test results.
 
