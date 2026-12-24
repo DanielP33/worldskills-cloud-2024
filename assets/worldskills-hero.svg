@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">WorldSkills Portugal 2024, National Champion</title>
+  <desc id="hero-desc">Dark navy portfolio banner with a gold medal emblem and conceptual mint-green network linking the Ponta Delgada, shared web, and Angra cloud tiers. National Champion, 21 hours, two AWS regions and three VPCs.</desc>
+  <defs>
+    <linearGradient id="background" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#10232a"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#58e5b3" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#58e5b3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0" stop-color="#ffe2a0"/>
+      <stop offset=".48" stop-color="#eeb956"/>
+      <stop offset="1" stop-color="#a76b27"/>
+    </linearGradient>
+    <linearGradient id="signal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0" stop-color="#58e5b3" stop-opacity=".15"/>
+      <stop offset=".5" stop-color="#58e5b3" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#58e5b3" stop-opacity=".15"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#92b6bd" stroke-opacity=".09"/>
+    </pattern>
+  </defs>
+
+  <rect x="1" y="1" width="1098" height="418" rx="26" fill="url(#background)" stroke="#31444e" stroke-width="2"/>
+  <rect x="530" y="3" width="567" height="414" rx="25" fill="url(#grid)"/>
+  <ellipse cx="850" cy="210" rx="260" ry="206" fill="url(#halo)"/>
+  <path d="M580 38V382" stroke="#31444e" stroke-dasharray="2 8"/>
+  <path d="M34 31H130" fill="none" stroke="#58e5b3" stroke-width="4" stroke-linecap="round"/>
+  <text x="34" y="69" fill="#a5b7c2" font-family="system-ui, Segoe UI, sans-serif" font-size="26" font-weight="650">WORLDSKILLS PORTUGAL · 2024</text>
+
+  <text x="34" y="150" fill="#f3f6f7" font-family="system-ui, Segoe UI, sans-serif" font-size="71" font-weight="750">NATIONAL</text>
+  <text x="34" y="224" fill="#f0be65" font-family="system-ui, Segoe UI, sans-serif" font-size="71" font-weight="750">CHAMPION</text>
+  <text x="35" y="265" fill="#d2e0e6" font-family="system-ui, Segoe UI, sans-serif" font-size="30" font-weight="500">Cloud Computing · Skill 53</text>
+
+  <rect x="34" y="302" width="514" height="82" rx="14" fill="#111a24" stroke="#2b4850"/>
+  <path d="M210 316V370 M379 316V370" stroke="#2b4850"/>
+  <g font-family="system-ui, Segoe UI, sans-serif">
+    <text x="54" y="348" fill="#58e5b3" font-size="38" font-weight="750">21h</text>
+    <text x="54" y="371" fill="#acbec7" font-size="18" font-weight="600">Competition</text>
+    <text x="233" y="348" fill="#58e5b3" font-size="38" font-weight="750">2</text>
+    <text x="233" y="371" fill="#acbec7" font-size="18" font-weight="600">AWS regions</text>
+    <text x="400" y="348" fill="#58e5b3" font-size="38" font-weight="750">3</text>
+    <text x="400" y="371" fill="#acbec7" font-size="18" font-weight="600">VPCs</text>
+  </g>
+
+  <!-- Conceptual network motif, not the original engineering topology. -->
+  <g fill="none" stroke="#4dbda2" stroke-width="1.5" opacity=".42">
+    <path d="M640 205Q850 26 1060 205"/>
+    <path d="M640 205Q850 384 1060 205"/>
+    <path d="M850 46V366" stroke-dasharray="5 9"/>
+    <circle cx="850" cy="205" r="141" opacity=".25"/>
+    <circle cx="850" cy="205" r="111" opacity=".2"/>
+  </g>
+  <g stroke="url(#signal)" stroke-width="3" fill="none">
+    <path d="M690 178H760Q782 178 795 161L818 135"/>
+    <path d="M997 178H938Q916 178 902 161L879 135"/>
+    <path d="M690 252H755Q792 252 804 275L828 306"/>
+    <path d="M997 252H940Q906 252 892 275L870 306"/>
+    <path d="M700 215H991" stroke-dasharray="5 9"/>
+  </g>
+  <g fill="#13252c" stroke="#4ebba1" stroke-width="2">
+    <rect x="610" y="165" width="142" height="102" rx="14"/>
+    <rect x="956" y="165" width="118" height="102" rx="14"/>
+    <rect x="784" y="288" width="132" height="75" rx="14"/>
+  </g>
+  <g fill="none" stroke="#78e4c4" stroke-width="2.5" stroke-linecap="round">
+    <path d="M635 188H728V207H635Z M635 217H728V236H635Z"/>
+    <path d="M976 188H1054V207H976Z M976 217H1054V236H976Z"/>
+    <path d="M804 305H895 M804 317H895 M804 329H895"/>
+  </g>
+  <g fill="#58e5b3">
+    <circle cx="647" cy="197.5" r="3.1"/><circle cx="647" cy="226.5" r="3.1"/>
+    <circle cx="988" cy="197.5" r="3.1"/><circle cx="988" cy="226.5" r="3.1"/>
+  </g>
+  <g fill="#c6d6de" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="19" font-weight="650">
+    <text x="681" y="257">PDL</text>
+    <text x="1015" y="257">ANGRA</text>
+    <text x="850" y="350">WEB TIER</text>
+  </g>
+  <g transform="translate(850 123)">
+    <path d="M-39-29L-67-88H-25L0-44L25-88H67L39-29" fill="#253b40" stroke="#5d8b8b" stroke-width="2"/>
+    <circle r="69" fill="#0c1a21" stroke="#d7a348" stroke-width="2"/>
+    <circle r="55" fill="url(#gold)" stroke="#f8d78e" stroke-width="2"/>
+    <circle r="44" fill="none" stroke="#8c5c24" stroke-width="1.4"/>
+    <path d="M0-27L7-8L28-8L11 5L18 26L0 13L-18 26L-11 5L-28-8L-7-8Z" fill="#81501b"/>
+    <path d="M-30 30Q0 42 30 30" fill="none" stroke="#fff1bc" stroke-width="1.5"/>
+  </g>
+  <rect x="729" y="379" width="242" height="24" rx="12" fill="#0d1d23" stroke="#2f504e"/>
+  <text x="850" y="396" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="15" font-weight="650" fill="#91acae">CONCEPTUAL CLOUD NETWORK</text>
+</svg>
