@@ -1,16 +1,20 @@
 # AWS Multi-Region Cloud Infrastructure
-### WorldSkills Portugal 2024 — Cloud Computing — 🥇 National Champion
 
-> **Result: 1st place — National Champion (Regional Gold + National Gold).** Designed and deployed a multi-region AWS lab connecting two simulated school sites across `us-east-1` and `us-west-2` in 21 hours over three competition days.
+![WorldSkills Portugal 2024, National Champion in Cloud Computing. Built during a 21-hour competition across two AWS regions and three VPCs. Gold medal and stylised cloud-network motif.](assets/worldskills-hero.svg)
 
-| Competition scope | What it demonstrates |
+> **National Champion · WorldSkills Portugal 2024 · Skill 53 — Cloud Computing**
+>
+> **1st place (Regional Gold + National Gold).** In 21 hours across three competition days, I designed and deployed an AWS infrastructure connecting two simulated school sites with isolated private networks, a load-balanced shared web tier, database access and automated scaling.
+
+| Competition scope | Documented design scope |
 |---|---|
-| 3 VPCs, 2 AWS regions | Network design, route isolation and cross-region peering |
-| EC2, NLB, EFS and RDS | Load-balanced services, elastic compute, shared storage and a database tier |
-| S3, SNS, Route 53 and internal CA | Event notifications, DNS, file synchronisation and service certificates |
-| Mixed Windows and Linux workloads | Practical infrastructure deployment, service configuration and troubleshooting |
+| **21 hours · 3 days** | Hands-on implementation under competition conditions |
+| **2 AWS regions · 3 VPCs** | Ponta Delgada (us-east-1), Angra (us-west-2) and a shared web VPC |
+| **Windows + Linux** | Networking, routing, service configuration and troubleshooting |
+| **EC2 · NLB · EFS · RDS** | Elastic web tier, shared filesystem and database access |
+| **S3 · SNS · Route 53 · CA** | Notifications, internal DNS, file synchronisation and service certificates |
 
-**Start here:** [Network topology](diagrams/rework.jpg) · [Design decisions](docs/architecture-decisions.md) · [Competition context](docs/competition-context.md) · [Setup and safe teardown notes](docs/reproduction-notes.md)
+**Explore the case study:** [Network topology](#architecture) · [Design decisions](docs/architecture-decisions.md) · [Competition context](docs/competition-context.md) · [Reproduction and teardown](docs/reproduction-notes.md)
 
 ---
 
