@@ -22,7 +22,7 @@
 
 This project simulates a real-world scenario where two professional schools — **ENTA** (Ponta Delgada, Azores) and **EPPV** (Angra do Heroísmo, Azores) — migrate their IT resources to AWS. The goal: demonstrate viability by implementing a scaled-down but fully functional cloud infrastructure, including public-facing web services, private internal networks, cross-region connectivity, and a shared database tier.
 
-The architecture was designed, configured, and evaluated under competition conditions with no pre-built templates. This repository documents the original hands-on implementation and its setup steps; it is not an infrastructure-as-code deployment or a claim that the lab is still online. Competition requirements and production recommendations are distinguished in the [reproduction notes](docs/reproduction-notes.md).
+The architecture was designed, configured, and evaluated under competition conditions with no pre-built templates. This case study documents the original hands-on implementation and setup steps from 2024. The architecture was configured manually; the case study represents the competition deployment, rather than a live service. Competition requirements and production recommendations are distinguished in the [reproduction notes](docs/reproduction-notes.md).
 
 ---
 
@@ -175,7 +175,7 @@ The competition is run by **IEFP** (Instituto do Emprego e Formação Profission
 
 ### Validation evidence
 
-The competition result and described live Day 1 evaluation are the historical evidence. The repository includes an [evaluation checklist](docs/execution-order.md), [connectivity test helper](scripts/route-check.sh), and [CPU load helper](scripts/stress-test.sh). These document what was tested or expected during the lab; they are not exported judge score sheets, captured test logs, or proof of a currently running deployment. The [offline regression tests](tests/test_helpers.py) exercise the local helper scripts with mock commands only; they do not prove cloud reachability or scaling. See [reproduction notes](docs/reproduction-notes.md) for a safe way to verify a new lab.
+The official competition result and documented Day 1 evaluation establish the achievement. The [evaluation checklist](docs/execution-order.md), [connectivity test helper](scripts/route-check.sh), and [CPU load helper](scripts/stress-test.sh) document the competition's verification approach. The [offline regression tests](tests/test_helpers.py) exercise the helpers with mocked commands. To validate reachability and scaling in a new AWS environment, follow the [reproduction notes](docs/reproduction-notes.md).
 
 ---
 
