@@ -1,7 +1,16 @@
 # AWS Multi-Region Cloud Infrastructure
 ### WorldSkills Portugal 2024 — Cloud Computing — 🥇 National Champion
 
-> Designed and deployed a production-grade, multi-region AWS infrastructure connecting two sites across `us-east-1` and `us-west-2` — built entirely within a 21-hour competition window across 3 days.
+> **Result: 1st place — National Champion (Regional Gold + National Gold).** Designed and deployed a multi-region AWS lab connecting two simulated school sites across `us-east-1` and `us-west-2` in 21 hours over three competition days.
+
+| Competition scope | What it demonstrates |
+|---|---|
+| 3 VPCs, 2 AWS regions | Network design, route isolation and cross-region peering |
+| EC2, NLB, EFS and RDS | Load-balanced services, elastic compute, shared storage and a database tier |
+| S3, SNS, Route 53 and internal CA | Event notifications, DNS, file synchronisation and service certificates |
+| Mixed Windows and Linux workloads | Practical infrastructure deployment, service configuration and troubleshooting |
+
+**Start here:** [Network topology](diagrams/rework.jpg) · [Design decisions](docs/architecture-decisions.md) · [Competition context](docs/competition-context.md) · [Setup and safe teardown notes](docs/reproduction-notes.md)
 
 ---
 
@@ -9,13 +18,13 @@
 
 This project simulates a real-world scenario where two professional schools — **ENTA** (Ponta Delgada, Azores) and **EPPV** (Angra do Heroísmo, Azores) — migrate their IT resources to AWS. The goal: demonstrate viability by implementing a scaled-down but fully functional cloud infrastructure, including public-facing web services, private internal networks, cross-region connectivity, and a shared database tier.
 
-The architecture was designed, configured, and validated entirely under competition conditions with no pre-built templates.
+The architecture was designed, configured, and evaluated under competition conditions with no pre-built templates. This repository documents the original hands-on implementation and its setup steps; it is not an infrastructure-as-code deployment or a claim that the lab is still online. Competition requirements and production recommendations are distinguished in the [reproduction notes](docs/reproduction-notes.md).
 
 ---
 
 ## Architecture
 
-![Network Topology](diagrams/rework.jpg)
+![Network diagram showing Ponta Delgada and Angra site VPCs linked by scoped cross-region peering; a third VPC hosts the shared auto-scaling web tier. The tables below describe host roles and the isolation boundary.](diagrams/rework.jpg)
 
 ### Three VPCs across two AWS regions
 
@@ -36,7 +45,7 @@ Cross-region connectivity between `pdl-vpc` and `angra-vpc` is established via *
 - 1 instance (CPU < 50%) → 2 instances (50–75%) → 3 instances (≥75%)
 - Scale-in follows the same logic in reverse; last added = first removed
 - Web root served from **EFS** (read-only mount on each instance) — shared filesystem across all ASG nodes
-- Fronted by a **Network Load Balancer**; HTTPS only, HTTP redirects to HTTPS
+- Fronted by a **Network Load Balancer**; the intended service behavior is to redirect HTTP clients to HTTPS (see the [load-balancer reproduction note](docs/auto-scaling-group-setup.md#step-7--configure-the-load-balancer))
 - Detailed CloudWatch monitoring enabled (1-minute granularity)
 - Accessible at `www.nacional.pt`
 
@@ -63,7 +72,7 @@ Cross-region connectivity between `pdl-vpc` and `angra-vpc` is established via *
 ### 📦 S3
 - Bucket created in `us-east-1` with randomised name
 - Event notification triggers email on every upload via SNS
-- Private key pairs (us-east-1 and us-west-2) stored and labelled in the bucket
+- The competition required private key pairs to be stored and labelled for judge access. This was an evaluation-specific requirement, not a recommended key-management pattern.
 
 ### 🖥️ FTP Servers
 - FTP (plain and TLS) configured on `dmzwin.pdl.local` (IIS) and `dmzlux.pdl.local` (vsftpd)
@@ -103,20 +112,22 @@ A key architectural decision was enforcing strict network isolation while still 
 
 **The constraint:** `PRIVATE-NET-1` on both VPCs must have **no default route**. This means:
 - Machines in these subnets cannot reach the internet
-- They can only reach each other via the explicitly configured peering route
+- Cross-region traffic is limited to the explicitly configured peering prefixes; same-VPC traffic uses local routes
 - Any misconfiguration (adding a default route) would invalidate all cross-region scoring criteria
 
-**Connectivity matrix (from `cli.pdl.local`):**
+**Expected connectivity matrix (from the original `cli.pdl.local` lab):**
 
 | Target | Expected | Reason |
 |--------|----------|--------|
 | 10.0.0.100 | ✅ Reachable | srv.pdl.local — same VPC |
-| 10.0.8.100 | ✅ Reachable | cli.pdl.local — same VPC |
-| 10.0.9.100–102 | ✅ Reachable | DMZ servers — same VPC |
+| 10.0.8.100 | ✅ Reachable | srv.pdl.local private interface — same VPC |
+| 10.0.9.100–102 | ✅ Reachable | srv.pdl.local private interface and DMZ servers — same VPC |
 | 172.16.128.101–102 | ✅ Reachable | intrawin/intralux — via peering (PRIVATE-1 ↔ PRIVATE-1) |
 | 172.16.0.100 | ❌ Not reachable | srv.angra.local — PUBLIC subnet, not in peering scope |
 | 172.16.144.100–101 | ❌ Not reachable | cli.angra.local — PRIVATE-2, not in peering scope |
-| 8.8.8.8 | ✅ Reachable | Internet via NAT on srv.pdl.local |
+| 8.8.8.8 | ⚠️ Conditional | Original check expects NAT access; verify the actual instance route and required isolation before expecting a pass |
+
+IP labels follow the [creation guide](docs/creation-guide.md). The [route-check script](scripts/route-check.sh) is retained as a historical test helper; some labels differ from the documented interface assignments. A blocked ping alone does not establish that all traffic is denied. The matrix lists expected outcomes, not fresh test results.
 
 ---
 
@@ -142,7 +153,7 @@ Route 53 private hosted zones configured for all internal name resolution. No `/
 | RDP | 3389 | srv.angra.local (public IP) | cli.angra.local (port-forwarded) |
 | RDP | 3390 | srv.angra.local (public IP) | intrawin.angra.local (port-forwarded) |
 
-All security groups deny `0.0.0.0/0` except for the competition's public IP. RFC1918 address blocks are treated as trusted.
+The competition restricted ingress to its public IP and trusted private ranges. The setup guides also include broad RFC1918 rules and host-specific firewall controls; a production design should use narrower workload-specific rules rather than trust entire private address ranges.
 
 ---
 
@@ -157,6 +168,10 @@ This infrastructure was built as part of the **WorldSkills Portugal 2024 Nationa
 
 The competition is run by **IEFP** (Instituto do Emprego e Formação Profissional) under WorldSkills International Skill 53.
 
+### Validation evidence
+
+The competition result and live Day 1 evaluation are the historical evidence. The repository includes an [evaluation checklist](docs/execution-order.md), [connectivity test helper](scripts/route-check.sh), and [CPU load helper](scripts/stress-test.sh). These document what was tested or expected during the lab; they are not exported judge score sheets, captured test logs, or proof of a currently running deployment. See [reproduction notes](docs/reproduction-notes.md) for a safe way to verify a new lab.
+
 ---
 
 ## Documentation
@@ -167,6 +182,7 @@ The competition is run by **IEFP** (Instituto do Emprego e Formação Profission
 | [`docs/competition-context.md`](docs/competition-context.md) | About WorldSkills and competition rules |
 | [`docs/execution-order.md`](docs/execution-order.md) | Competition day task sequence and dependencies |
 | [`docs/creation-guide.md`](docs/creation-guide.md) | VPCs, instances, routing, security groups |
+| [`docs/reproduction-notes.md`](docs/reproduction-notes.md) | Lab limitations, prerequisites, costs, validation and teardown |
 | [`docs/auto-scaling-group-setup.md`](docs/auto-scaling-group-setup.md) | ASG base AMI build and step scaling configuration |
 | [`docs/load-balancer-setup.md`](docs/load-balancer-setup.md) | NLB target groups and listeners |
 | [`docs/route53-setup.md`](docs/route53-setup.md) | Private hosted zones and DNS records |
@@ -178,4 +194,7 @@ The competition is run by **IEFP** (Instituto do Emprego e Formação Profission
 
 ## Skills Demonstrated
 
-`AWS VPC` `EC2 Auto Scaling` `Network Load Balancer` `EFS` `RDS MySQL` `S3 Event Notifications` `Route 53` `VPC Peering` `Transit Gateway` `NAT` `Certificate Authority` `IIS` `Apache` `Nginx` `vsftpd` `CloudWatch` `IAM` `Windows Server 2022` `Ubuntu` `Amazon Linux 2023`
+`AWS VPC` `EC2 Auto Scaling` `Network Load Balancer` `EFS` `RDS MySQL` `S3 Event Notifications` `Route 53` `VPC Peering` `NAT` `Certificate Authority` `IIS` `Apache` `Nginx` `vsftpd` `CloudWatch` `IAM` `Windows Server 2022` `Ubuntu` `Amazon Linux 2023`
+
+
+Transit Gateway was considered as an alternative to VPC peering; it is not shown as a deployed component in the documented design.
