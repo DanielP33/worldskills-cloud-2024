@@ -14,12 +14,14 @@ Hosts `www.nacional.pt` — shared public web tier used by both ENTA and EPPV.
 | Setting | Value |
 |---------|-------|
 | Instance type | M5.large |
-| AMI | Amazon Linux 2023 (Quick Start) |
+| AMI | Amazon Linux 2023 (Quick Start reference; the separate setup guide describes an Ubuntu-based AMI) |
 | Volume | 30 GiB |
 | Detailed monitoring | Enabled (1-minute CloudWatch metrics) |
 | Key pair | us-east-1 key pair |
 
-### User Data (bootstrap)
+### User Data (Amazon Linux reference bootstrap)
+
+The repository contains both a reference Amazon Linux bootstrap and an Ubuntu-based manual setup. The notes do not independently establish which AMI was used in the original event; choose one reproducible path and validate it for a new build.
 
 ```bash
 #!/bin/bash
@@ -36,7 +38,7 @@ systemctl start httpd
 # Install stress-ng (required for ASG evaluation)
 yum install -y stress-ng
 
-# HTTPS redirect — HTTP -> HTTPS handled at NLB listener level
+# HTTPS redirect — configure HTTP -> HTTPS in the web tier, not the NLB listener
 ```
 
 ## EFS Configuration
@@ -73,7 +75,7 @@ yum install -y stress-ng
 ## Network Load Balancer
 
 - Scheme: Internet-facing
-- Listeners: Port 80 (redirect to 443), Port 443 (HTTPS)
+- Reproduction recommendation: TCP port 80 and TCP port 443 forwarding to distinct target groups; configure redirect and HTTPS on the backend. See [load-balancer setup](auto-scaling-group-setup.md#step-7--configure-the-load-balancer).
 - Target group: ASG instances
 - DNS: `www.nacional.pt` (Route 53 CNAME → NLB DNS name)
 
