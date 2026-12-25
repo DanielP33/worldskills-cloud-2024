@@ -173,10 +173,6 @@ This infrastructure was built as part of the **WorldSkills Portugal 2024 Nationa
 
 The competition is run by **IEFP** (Instituto do Emprego e Formação Profissional) under WorldSkills International Skill 53. The [official national results, page 21](https://worldskillsportugal.iefp.pt/wp-content/uploads/2024/11/2024.11.22_Resultados-finais-Norte-2024.pdf#page=21) list Cloud Computing among the 2024 demonstration professions, with ENTA ranked first and awarded gold. The [municipal recognition, page 68](https://www.cm-pontadelgada.pt/cmpontadelgada/uploads/document/file/6080/ata_da_reuniao_de_camara_no_22_de_27_11_2024.pdf#page=68) identifies the winner, and the [published regional results](https://www.radiopico.com/noticia/read/17837/23) also record first place in AzoresSkills Cloud Computing.
 
-### Validation evidence
-
-The official competition result and documented Day 1 evaluation establish the achievement. The [evaluation checklist](docs/execution-order.md), [connectivity test helper](scripts/route-check.sh), and [CPU load helper](scripts/stress-test.sh) document the competition's verification approach. The [offline regression tests](tests/test_helpers.py) exercise the helpers with mocked commands. To validate reachability and scaling in a new AWS environment, follow the [reproduction notes](docs/reproduction-notes.md).
-
 ---
 
 ## Documentation
