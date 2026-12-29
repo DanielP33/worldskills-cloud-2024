@@ -1,4 +1,4 @@
-# Auto Scaling Group — Setup Guide
+# Auto Scaling Group · Setup Guide
 ### `web-vpc` | `us-east-1` | `www.nacional.pt`
 
 This guide walks through building the base AMI, configuring the Auto Scaling Group with step scaling, and validating the setup end-to-end.
@@ -8,7 +8,7 @@ This guide walks through building the base AMI, configuring the Auto Scaling Gro
 ## Overview
 
 The approach is:
-1. Launch a **base EC2 instance** — install and configure everything (Apache, PHP, SSL, EFS, stress-ng)
+1. Launch a **base EC2 instance** - install and configure everything (Apache, PHP, SSL, EFS, stress-ng)
 2. Create an **AMI** from that instance
 3. Use that AMI in a **Launch Template** for the Auto Scaling Group
 4. Configure **step scaling policies** with CloudWatch alarms
@@ -16,7 +16,7 @@ The approach is:
 
 ---
 
-## Step 1 — Create the Base Instance
+## Step 1 · Create the Base Instance
 
 ### Launch Instance
 
@@ -44,7 +44,7 @@ Launch the instance.
 
 ---
 
-## Step 2 — Configure EFS Mount Targets
+## Step 2 · Configure EFS Mount Targets
 
 Go to **EFS → `nacional` → Network → Manage**.
 
@@ -54,7 +54,7 @@ Save.
 
 ---
 
-## Step 3 — Configure the Base Instance
+## Step 3 · Configure the Base Instance
 
 Assign an **Elastic IP** to the base instance and connect via SSH.
 
@@ -168,7 +168,7 @@ sudo shutdown now
 
 ---
 
-## Step 4 — Create the Base AMI
+## Step 4 · Create the Base AMI
 
 In the EC2 console:
 
@@ -182,7 +182,7 @@ Create image. Wait for the AMI status to become **Available** before proceeding.
 
 ---
 
-## Step 5 — Create the Launch Template
+## Step 5 · Create the Launch Template
 
 **EC2 → Launch Templates → Create Launch Template**
 
@@ -199,7 +199,7 @@ Create launch template.
 
 ---
 
-## Step 6 — Create the Auto Scaling Group
+## Step 6 · Create the Auto Scaling Group
 
 **EC2 → Auto Scaling Groups → Create Auto Scaling Group**
 
@@ -219,7 +219,7 @@ Create launch template.
 |---------|-------|
 | Attach to | New load balancer |
 | Scheme | Internet-facing |
-| Default routing | Create target group — name: `asg-lb-tg-http` |
+| Default routing | Create target group - name: `asg-lb-tg-http` |
 
 **Capacity:**
 | Setting | Value |
@@ -232,7 +232,7 @@ Continue through to **Review** and create.
 
 ---
 
-## Step 7 — Configure the Load Balancer
+## Step 7 · Configure the Load Balancer
 
 The original notes describe an NLB with an HTTP redirect listener. AWS Network Load Balancers forward transport-layer traffic; an HTTP redirect is an Application Load Balancer listener action, not an NLB listener action. See [NLB listener documentation](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html) and [ALB redirect actions](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html#redirect-actions). The original exact listener configuration is not independently verified here.
 
@@ -246,11 +246,11 @@ These are reproduction recommendations, not new evidence of the original competi
 
 ---
 
-## Step 8 — Create CloudWatch Alarms
+## Step 8 · Create CloudWatch Alarms
 
-You need two alarms — one for scale-out, one for scale-in.
+You need two alarms - one for scale-out, one for scale-in.
 
-### Alarm 1 — Scale-Out trigger (CPU ≥ 50%)
+### Alarm 1 · Scale-Out trigger (CPU ≥ 50%)
 
 **CloudWatch → Alarms → Create Alarm → Select Metric**
 
@@ -261,7 +261,7 @@ You need two alarms — one for scale-out, one for scale-in.
 - Notification: Remove (not needed)
 - Name: `CPUUTILIZATION_GT50`
 
-### Alarm 2 — Scale-In trigger (CPU < 75%)
+### Alarm 2 · Scale-In trigger (CPU < 75%)
 
 - Metric: `EC2 → Auto Scaling Group → CPUUtilization`
 - Statistic: Average
@@ -271,7 +271,7 @@ You need two alarms — one for scale-out, one for scale-in.
 
 ---
 
-## Step 9 — Create Step Scaling Policies
+## Step 9 · Create Step Scaling Policies
 
 **Auto Scaling Group → `asg` → Automatic Scaling → Create Dynamic Scaling Policy**
 
@@ -309,7 +309,7 @@ These are the contest's intended absolute metric bands, not copy-paste API step 
 
 ---
 
-## Step 10 — Configure Instance Termination Policy
+## Step 10 · Configure Instance Termination Policy
 
 **Auto Scaling Group → `asg` → Details → Edit**
 
@@ -321,13 +321,13 @@ This expresses the desired preference for newer instances, but ASG also balances
 
 ---
 
-## Step 11 — Validate
+## Step 11 · Validate
 
 Connect to an authorised disposable **running ASG member instance** (not the separate base AMI-building instance). Load generated on the base instance does not contribute to the ASG metric.
 
 ### Simulate CPU load
 ```bash
-# ~70% load — target the 50–75% band (2 instances)
+# ~70% load - target the 50–75% band (2 instances)
 stress-ng -c 0 -l 70 --aggressive
 
 # Adjust the load value to test each threshold

@@ -1,8 +1,8 @@
-# Auto Scaling Group — web-vpc (us-east-1)
+# Auto Scaling Group · web-vpc (us-east-1)
 
 ## Overview
 
-Hosts `www.nacional.pt` — shared public web tier used by both ENTA and EPPV.
+Hosts `www.nacional.pt` - shared public web tier used by both ENTA and EPPV.
 
 ## VPC / Subnet
 - VPC: `web-vpc` (10.0.16.0/20)
@@ -38,7 +38,7 @@ systemctl start httpd
 # Install stress-ng (required for ASG evaluation)
 yum install -y stress-ng
 
-# HTTPS redirect — configure HTTP -> HTTPS in the web tier, not the NLB listener
+# HTTPS redirect - configure HTTP -> HTTPS in the web tier, not the NLB listener
 ```
 
 ## EFS Configuration

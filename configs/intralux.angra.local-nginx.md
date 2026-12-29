@@ -1,9 +1,9 @@
-# intralux.angra.local — Nginx Configuration
+# intralux.angra.local · Nginx Configuration
 ### Nginx web server | Amazon Linux 2023 | PRIVATE-1 (172.16.128.102)
 
 ---
 
-## Nginx — `/etc/nginx/nginx.conf`
+## Nginx · `/etc/nginx/nginx.conf`
 
 ```nginx
 user nginx;
@@ -34,7 +34,7 @@ http {
 
     include /etc/nginx/conf.d/*.conf;
 
-    # HTTP server — port 80
+    # HTTP server - port 80
     server {
         listen       80;
         listen       [::]:80;
@@ -57,7 +57,7 @@ http {
         location = /50x.html { }
     }
 
-    # HTTPS server — port 443
+    # HTTPS server - port 443
     server {
         listen       443 ssl;
         listen       [::]:443 ssl;
@@ -97,7 +97,7 @@ http {
 
 - HTTP root: `/var/www/html`
 - HTTPS root: `/var/www/htmls`
-- Both roots must be kept in sync with `intrawin.angra.local` (max 5-minute lag) — see [`docs/website-sync-setup.md`](../docs/website-sync-setup.md)
+- Both roots must be kept in sync with `intrawin.angra.local` (max 5-minute lag) - see [`docs/website-sync-setup.md`](../docs/website-sync-setup.md)
 - The `intranet.angra.local` certificate is issued by the CA on `srv.pdl.local` and copied over during setup
 - PHP-FPM must be installed and running (`php-fpm` service)
 - Web content cloned from `https://github.com/jdmedeiros/cc2024` and customised

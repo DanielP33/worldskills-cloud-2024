@@ -1,9 +1,9 @@
-# srv.angra.local — Nginx Configuration
+# srv.angra.local · Nginx Configuration
 ### NAT server + Nginx web server | Amazon Linux 2023 | PUBLIC (172.16.0.100)
 
 ---
 
-## Nginx — `/etc/nginx/nginx.conf`
+## Nginx · `/etc/nginx/nginx.conf`
 
 ```nginx
 user nginx;
@@ -34,7 +34,7 @@ http {
 
     include /etc/nginx/conf.d/*.conf;
 
-    # HTTP server — port 80
+    # HTTP server - port 80
     server {
         listen       80;
         listen       [::]:80;
@@ -57,7 +57,7 @@ http {
         location = /50x.html { }
     }
 
-    # HTTPS server — port 443
+    # HTTPS server - port 443
     server {
         listen       443 ssl;
         listen       [::]:443 ssl;
@@ -97,10 +97,10 @@ http {
 
 - HTTP root: `/var/www/html`
 - HTTPS root: `/var/www/htmls`
-- `www.eppv.pt` is served directly from this machine — no load balancer in front of it
+- `www.eppv.pt` is served directly from this machine - no load balancer in front of it
 - Accessible from the internet and from `cli.angra.local` via the public IP of `srv.angra.local`
 - `cli.angra.local` resolves `www.eppv.pt` via Route 53 → `srv.angra.local` public IP (A record)
 - The `www.eppv.pt` certificate is issued by the CA on `srv.pdl.local` and copied over during setup
 - PHP-FPM must be installed and running (`php-fpm` service)
 - Web content cloned from `https://github.com/jdmedeiros/cc2024` and customised
-- This machine also handles NAT for `angra-vpc` private subnets — IP forwarding and iptables NAT rules must be configured
+- This machine also handles NAT for `angra-vpc` private subnets - IP forwarding and iptables NAT rules must be configured

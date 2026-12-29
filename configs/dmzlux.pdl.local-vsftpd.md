@@ -1,9 +1,9 @@
-# dmzlux.pdl.local — vsftpd Configuration
+# dmzlux.pdl.local · vsftpd Configuration
 ### Apache web server + vsftpd FTP | Ubuntu | PRIVATE-2 (10.0.9.102)
 
 ---
 
-## vsftpd — `/etc/vsftpd.conf`
+## vsftpd · `/etc/vsftpd.conf`
 
 ```ini
 # Run as standalone daemon (not via inetd)
@@ -63,7 +63,7 @@ pasv_max_port=50000
 force_local_data_ssl=YES
 force_local_logins_ssl=YES
 
-# Allow only TLS — disable older SSL versions
+# Allow only TLS - disable older SSL versions
 ssl_tlsv1=YES
 ssl_sslv2=NO
 ssl_sslv3=NO
@@ -76,5 +76,5 @@ ssl_sslv3=NO
 - The FTP root `/var/www/` covers both the HTTP root (`/var/www/html`) and HTTPS root (`/var/www/htmls`)
 - The `ubuntu` / `admin` user must have read/write access to both web roots
 - Passive mode ports `40000–50000` must be allowed in the instance security group
-- The SSL certificate is shared with Apache — issued by the CA on `srv.pdl.local`
+- The SSL certificate is shared with Apache - issued by the CA on `srv.pdl.local`
 - Both plain FTP and FTPS (implicit TLS) are tested from `cli.pdl.local` via FileZilla

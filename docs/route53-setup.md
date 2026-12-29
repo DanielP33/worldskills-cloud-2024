@@ -1,11 +1,11 @@
-# Route 53 — DNS Setup Guide
+# Route 53 · DNS Setup Guide
 ### Private Hosted Zones for `pt` and `local`
 
 ---
 
 ## Overview
 
-Two private hosted zones handle all internal DNS resolution across the infrastructure. No `/etc/hosts` entries are used anywhere — Route 53 is the sole DNS authority for all internal names.
+Two private hosted zones handle all internal DNS resolution across the infrastructure. No `/etc/hosts` entries are used anywhere - Route 53 is the sole DNS authority for all internal names.
 
 | Hosted Zone | Type | Purpose |
 |-------------|------|---------|
@@ -16,11 +16,11 @@ The competition notes associate these zones with all three VPCs. A broad private
 
 ---
 
-## Step 1 — Create the Hosted Zones
+## Step 1 · Create the Hosted Zones
 
 **Route 53 → Get started → Create hosted zones**
 
-### Zone 1 — `pt`
+### Zone 1 · `pt`
 
 | Setting | Value |
 |---------|-------|
@@ -38,9 +38,9 @@ The competition notes associate these zones with all three VPCs. A broad private
 
 Create hosted zone.
 
-### Zone 2 — `local`
+### Zone 2 · `local`
 
-Same configuration as `pt` — only the name and description change:
+Same configuration as `pt` - only the name and description change:
 
 | Setting | Value |
 |---------|-------|
@@ -52,7 +52,7 @@ Associate with the same three VPCs.
 
 ---
 
-## Step 2 — Create Records
+## Step 2 · Create Records
 
 All records use **Simple routing** and a TTL of **300 seconds**.
 
@@ -63,7 +63,7 @@ All records use **Simple routing** and a TTL of **300 seconds**.
 
 ---
 
-### Hosted Zone — `pt`
+### Hosted Zone · `pt`
 
 | Record name | Type | Value |
 |-------------|------|-------|
@@ -77,7 +77,7 @@ The [load-balancer guide](load-balancer-setup.md#dns--route-53) documents an add
 
 ---
 
-### Hosted Zone — `local`
+### Hosted Zone · `local`
 
 | Record name | Type | Value |
 |-------------|------|-------|
@@ -92,7 +92,7 @@ The [load-balancer guide](load-balancer-setup.md#dns--route-53) documents an add
 
 ---
 
-## Step 3 — Verify
+## Step 3 · Verify
 
 From each client, confirm DNS resolution is working before the evaluation:
 
@@ -104,7 +104,7 @@ nslookup intranet.angra.local
 nslookup dmzwin.pdl.local
 nslookup dmzlux.pdl.local
 
-# From cli.angra.local (Windows — Command Prompt)
+# From cli.angra.local (Windows - Command Prompt)
 nslookup www.eppv.pt
 nslookup intranet.angra.local
 nslookup intrawin.angra.local

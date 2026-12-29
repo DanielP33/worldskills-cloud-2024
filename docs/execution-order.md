@@ -1,22 +1,22 @@
-# Competition Day — Execution Order
+# Competition Day · Execution Order
 ### Dependency-driven task sequence for a 21-hour deployment window
 
 ---
 
 ## Why order matters
 
-This infrastructure has hard dependencies — you cannot configure HTTPS on any server before the CA exists, cannot test cross-region connectivity before routing is configured, and cannot evaluate the ASG before the base AMI is built. Getting the order wrong costs time you don't have.
+This infrastructure has hard dependencies - you cannot configure HTTPS on any server before the CA exists, cannot test cross-region connectivity before routing is configured, and cannot evaluate the ASG before the base AMI is built. Getting the order wrong costs time you don't have.
 
 The sequence below is optimised for two things: unblocking parallel work as early as possible, and hitting the **Day 1 evaluation deadline** (Auto Scaling Group, S3 notifications, RDS) with time to spare.
 
 ---
 
-## Day 1 Priority — Must be complete before 17:30
+## Day 1 Priority · Must be complete before 17:30
 
 The jury evaluates three components at the end of Day 1:
 1. Auto Scaling Group (`www.nacional.pt`)
-2. S3 bucket — upload notification via SNS email
-3. RDS MySQL — both clients connected to Northwind database
+2. S3 bucket - upload notification via SNS email
+3. RDS MySQL - both clients connected to Northwind database
 
 Everything else is evaluated after Day 3. Plan accordingly.
 
@@ -24,7 +24,7 @@ Everything else is evaluated after Day 3. Plan accordingly.
 
 ## Execution Order
 
-### Phase 1 — Foundation (do this first, everything else depends on it)
+### Phase 1 · Foundation (do this first, everything else depends on it)
 
 **1. Create all three VPCs**
 - `pdl-vpc` (us-east-1), `web-vpc` (us-east-1), `angra-vpc` (us-west-2)
@@ -39,7 +39,7 @@ Everything else is evaluated after Day 3. Plan accordingly.
 - Verify peering status is `Active` in both regions before moving on
 
 **3. Launch `srv.pdl.local`**
-- This is the NAT server, SSH/RDP jump host, and — critically — the **Certificate Authority**
+- This is the NAT server, SSH/RDP jump host, and - critically - the **Certificate Authority**
 - Nothing that requires HTTPS can be configured until this machine is up and the CA is installed
 - Assign Elastic IP immediately after launch
 - Install and configure Easy-RSA, then issue certificates for all domains before touching any web server
@@ -55,11 +55,11 @@ Everything else is evaluated after Day 3. Plan accordingly.
 
 ---
 
-### Phase 2 — Day 1 Deadline targets (start as early as possible)
+### Phase 2 · Day 1 Deadline targets (start as early as possible)
 
 **5. Create the S3 bucket and SNS notification**
 - Quick to configure, easy to forget under pressure
-- Do this early — the SNS email subscription confirmation takes a few minutes to arrive
+- Do this early - the SNS email subscription confirmation takes a few minutes to arrive
 - Test with a file upload before moving on
 - See [`creation-guide.md`](creation-guide.md)
 
@@ -76,10 +76,10 @@ Everything else is evaluated after Day 3. Plan accordingly.
 - Import certificates into the TLS listeners
 - See [`load-balancer-setup.md`](load-balancer-setup.md)
 
-**8. Configure RDS — MySQL**
+**8. Configure RDS - MySQL**
 - Launch RDS instance (`Northwind` identifier) in `us-east-1`
 - Load the Northwind database schema
-- This takes several minutes to provision — launch it and let it run in the background while you work on other things
+- This takes several minutes to provision - launch it and let it run in the background while you work on other things
 - Do not wait for it to finish before moving on
 
 **9. Build the ASG base image**
@@ -97,21 +97,21 @@ Everything else is evaluated after Day 3. Plan accordingly.
 - Create ASG with step scaling policies (ScaleOut + ScaleIn)
 - Attach to NLB in `web-vpc`
 - Configure termination policy: Newest Instance, 60s cooldown
-- **Enable detailed CloudWatch monitoring** — without this, scaling reacts on 5-minute intervals instead of 1-minute
+- **Enable detailed CloudWatch monitoring** - without this, scaling reacts on 5-minute intervals instead of 1-minute
 
 **11. Verify Day 1 evaluation components**
 
 Before 17:00 (leave a buffer):
 
-- [ ] Hit `https://www.nacional.pt` — page loads, certificate valid, HTTP redirects to HTTPS
-- [ ] Run `stress-ng` on an ASG instance — verify CloudWatch metrics update and instances scale out
-- [ ] Upload a file to S3 — confirm email arrives at `medeiros@enta.pt`
-- [ ] Connect MySQL Workbench on both clients to RDS — run a query against Northwind
+- [ ] Hit `https://www.nacional.pt` - page loads, certificate valid, HTTP redirects to HTTPS
+- [ ] Run `stress-ng` on an ASG instance - verify CloudWatch metrics update and instances scale out
+- [ ] Upload a file to S3 - confirm email arrives at `medeiros@enta.pt`
+- [ ] Connect MySQL Workbench on both clients to RDS - run a query against Northwind
 - [ ] Confirm `stress-ng` is installed on the AMI (jury will test this)
 
 ---
 
-### Phase 3 — Remaining infrastructure (Days 2–3)
+### Phase 3 · Remaining infrastructure (Days 2–3)
 
 **12. Launch `cli.pdl.local`**
 - Install Chromium, Wireshark, FileZilla, MySQL Workbench
@@ -135,7 +135,7 @@ Before 17:00 (leave a buffer):
 - Create private hosted zones in both regions
 - A records for all EC2 instances and servers
 - CNAME records for all load balancers
-- Verify DNS resolution from both clients — no `/etc/hosts` entries
+- Verify DNS resolution from both clients - no `/etc/hosts` entries
 
 **16. Launch `cli.angra.local`**
 - Install Chrome and Wireshark
@@ -156,7 +156,7 @@ Before 17:00 (leave a buffer):
 - [ ] FTP accessible with and without TLS from `cli.pdl.local`
 - [ ] File sync working between paired servers (test by creating a file on one, verify it appears on the other within 5 minutes)
 - [ ] Positive and negative connectivity tests passing from both clients
-- [ ] Route 53 resolving all names correctly — no `/etc/hosts` entries anywhere
+- [ ] Route 53 resolving all names correctly - no `/etc/hosts` entries anywhere
 - [ ] Private keys stored in S3 bucket, clearly labelled (`east1-yourname`, `west2-yourname`)
 - [ ] `LabInstanceProfile` applied to every EC2 instance
 

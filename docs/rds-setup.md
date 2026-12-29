@@ -1,15 +1,15 @@
-# RDS — MySQL Setup Guide
+# RDS · MySQL Setup Guide
 ### `us-east-1` | Instance identifier: `northwind`
 
 ---
 
 ## Overview
 
-A single RDS MySQL instance is deployed in `us-east-1` and accessed by both `cli.pdl.local` and `cli.angra.local` via MySQL Workbench. Public access is enabled so that both sites can reach it over the internet — access is restricted by the RDS security group to known IPs only.
+A single RDS MySQL instance is deployed in `us-east-1` and accessed by both `cli.pdl.local` and `cli.angra.local` via MySQL Workbench. Public access is enabled so that both sites can reach it over the internet - access is restricted by the RDS security group to known IPs only.
 
 ---
 
-## Step 1 — Create a Parameter Group
+## Step 1 · Create a Parameter Group
 
 Before creating the database, create a custom parameter group so you have control over MySQL settings if needed during the competition.
 
@@ -26,7 +26,7 @@ Create parameter group.
 
 ---
 
-## Step 2 — Create the RDS Instance
+## Step 2 · Create the RDS Instance
 
 **RDS → Databases → Create database**
 
@@ -42,11 +42,11 @@ Create parameter group.
 
 The remaining settings were left at defaults for the competition. For a new lab, review cost and encryption, backup and access settings before creation. Public access was competition-specific; prefer a private database connected through approved private routing in a real deployment. Never commit or reuse the historical lab password. If it was reused elsewhere, rotate it.
 
-> RDS takes several minutes to provision. Launch it early and let it run in the background — see [`execution-order.md`](execution-order.md).
+> RDS takes several minutes to provision. Launch it early and let it run in the background - see [`execution-order.md`](execution-order.md).
 
 ---
 
-## Step 3 — Update the RDS Security Group
+## Step 3 · Update the RDS Security Group
 
 Once the instance is running, update its security group to allow inbound MySQL traffic from the competition environment.
 
@@ -64,7 +64,7 @@ Add inbound rules to allow port `3306` from:
 
 ---
 
-## Step 4 — Load the Northwind Database
+## Step 4 · Load the Northwind Database
 
 Once the RDS instance status is **Available**, connect to it and load the schema.
 
@@ -97,7 +97,7 @@ SELECT COUNT(*) FROM Customers;
 
 ---
 
-## Step 5 — Configure MySQL Workbench on Both Clients
+## Step 5 · Configure MySQL Workbench on Both Clients
 
 Both `cli.pdl.local` and `cli.angra.local` must have MySQL Workbench installed and a working connection configured to the RDS instance.
 
@@ -119,7 +119,7 @@ SELECT * FROM Customers LIMIT 10;
 SELECT * FROM Orders LIMIT 10;
 ```
 
-> Both clients must have a **saved, working connection** in MySQL Workbench before the Day 1 evaluation. The jury will not configure connections themselves — if the connection is missing or broken, the RDS component receives zero points.
+> Both clients must have a **saved, working connection** in MySQL Workbench before the Day 1 evaluation. The jury will not configure connections themselves - if the connection is missing or broken, the RDS component receives zero points.
 
 ---
 

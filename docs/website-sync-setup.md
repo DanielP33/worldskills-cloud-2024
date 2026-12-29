@@ -1,4 +1,4 @@
-# Website Root Sync — Setup Guide
+# Website Root Sync · Setup Guide
 ### `dmzwin.pdl.local` ↔ `dmzlux.pdl.local` via S3
 
 ---
@@ -12,9 +12,9 @@ dmzwin  ──► S3 bucket ──► dmzlux
 dmzlux  ──► S3 bucket ──► dmzwin
 ```
 
-Each machine runs a sync script on a schedule — pushing its local changes to S3 and pulling any changes from S3. The intended lab behavior is that a change can propagate to the other machine over subsequent scheduled runs. The polling interval alone does not guarantee end-to-end delay; transfers, scheduler timing and failures affect it. Two-way `aws s3 sync` is not conflict resolution, and these commands do not propagate deletions because `--delete` is intentionally omitted. A production design should use a defined source of truth or explicit conflict handling.
+Each machine runs a sync script on a schedule - pushing its local changes to S3 and pulling any changes from S3. The intended lab behavior is that a change can propagate to the other machine over subsequent scheduled runs. The polling interval alone does not guarantee end-to-end delay; transfers, scheduler timing and failures affect it. Two-way `aws s3 sync` is not conflict resolution, and these commands do not propagate deletions because `--delete` is intentionally omitted. A production design should use a defined source of truth or explicit conflict handling.
 
-Two S3 buckets are used — one per web root (HTTP and HTTPS roots are kept separate).
+Two S3 buckets are used - one per web root (HTTP and HTTPS roots are kept separate).
 
 ---
 
@@ -26,7 +26,7 @@ Both machines need AWS CLI configured with credentials that have read/write acce
 
 ---
 
-## Windows — `dmzwin.pdl.local`
+## Windows · `dmzwin.pdl.local`
 
 ### 1. Install AWS CLI
 
@@ -90,7 +90,7 @@ Open **Task Scheduler** and create a new task:
 
 ---
 
-## Linux — `dmzlux.pdl.local`
+## Linux · `dmzlux.pdl.local`
 
 ### 1. Install AWS CLI
 

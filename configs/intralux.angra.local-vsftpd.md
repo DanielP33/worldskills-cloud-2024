@@ -1,9 +1,9 @@
-# intralux.angra.local — vsftpd Configuration
+# intralux.angra.local · vsftpd Configuration
 ### Nginx web server + vsftpd FTP | Amazon Linux 2023 | PRIVATE-1 (172.16.128.102)
 
 ---
 
-## vsftpd — `/etc/vsftpd.conf`
+## vsftpd · `/etc/vsftpd.conf`
 
 ```ini
 # Run as standalone daemon (not via inetd)
@@ -63,7 +63,7 @@ pasv_max_port=50000
 force_local_data_ssl=YES
 force_local_logins_ssl=YES
 
-# Allow only TLS — disable older SSL versions
+# Allow only TLS - disable older SSL versions
 ssl_tlsv1=YES
 ssl_sslv2=NO
 ssl_sslv3=NO
@@ -74,7 +74,7 @@ ssl_sslv3=NO
 ## Notes
 
 - The FTP root `/var/www/` covers both the HTTP root (`/var/www/html`) and HTTPS root (`/var/www/htmls`)
-- The SSL certificate is shared with Nginx — issued by the CA on `srv.pdl.local`
+- The SSL certificate is shared with Nginx - issued by the CA on `srv.pdl.local`
 - Passive mode ports `40000–50000` must be allowed in the instance security group
 - Both plain FTP and FTPS (implicit TLS) are tested from `cli.pdl.local` via FileZilla
-- Note: `secure_chroot_dir` differs from `dmzlux.pdl.local` — Amazon Linux uses `/var/lib/vsftpd/empty`
+- Note: `secure_chroot_dir` differs from `dmzlux.pdl.local` - Amazon Linux uses `/var/lib/vsftpd/empty`

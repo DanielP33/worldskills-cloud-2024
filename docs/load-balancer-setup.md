@@ -15,17 +15,17 @@ All load balancers in this guide are **Network Load Balancers** (NLB). Target ty
 
 ---
 
-## Part 1 — us-east-1 (pdl-vpc)
+## Part 1 · us-east-1 (pdl-vpc)
 
-### Step 1 — Create Target Groups
+### Step 1 · Create Target Groups
 
 Create four target groups in `us-east-1`. All use **IP addresses** as target type.
 
 ---
 
-#### Target Group 1 — `port80-private`
+#### Target Group 1 · `port80-private`
 
-**Step 1 — Basic configuration:**
+**Step 1 - Basic configuration:**
 
 | Setting | Value |
 |---------|-------|
@@ -36,7 +36,7 @@ Create four target groups in `us-east-1`. All use **IP addresses** as target typ
 | IP address type | IPv4 |
 | VPC | `pdl-vpc` |
 
-**Step 2 — Register targets:**
+**Step 2 - Register targets:**
 
 | IP Address | Port |
 |------------|------|
@@ -47,9 +47,9 @@ Click **Include as pending below** after each IP, then create the target group.
 
 ---
 
-#### Target Group 2 — `port443-private`
+#### Target Group 2 · `port443-private`
 
-**Step 1 — Basic configuration:**
+**Step 1 - Basic configuration:**
 
 | Setting | Value |
 |---------|-------|
@@ -60,7 +60,7 @@ Click **Include as pending below** after each IP, then create the target group.
 | IP address type | IPv4 |
 | VPC | `pdl-vpc` |
 
-**Step 2 — Register targets:**
+**Step 2 - Register targets:**
 
 | IP Address | Port |
 |------------|------|
@@ -71,7 +71,7 @@ Click **Include as pending below** after each IP, then create the target group.
 
 ---
 
-#### Target Group 3 — `port80-public`
+#### Target Group 3 · `port80-public`
 
 Same configuration as `port80-private` but with different targets:
 
@@ -82,7 +82,7 @@ Same configuration as `port80-private` but with different targets:
 | Port | 80 |
 | VPC | `pdl-vpc` |
 
-**Step 2 — Register targets:**
+**Step 2 - Register targets:**
 
 | IP Address | Port |
 |------------|------|
@@ -93,7 +93,7 @@ Click **Include as pending below** after each entry, then create the target grou
 
 ---
 
-#### Target Group 4 — `port443-public`
+#### Target Group 4 · `port443-public`
 
 | Setting | Value |
 |---------|-------|
@@ -102,7 +102,7 @@ Click **Include as pending below** after each entry, then create the target grou
 | Port | 443 |
 | VPC | `pdl-vpc` |
 
-**Step 2 — Register targets:**
+**Step 2 - Register targets:**
 
 | IP Address | Port |
 |------------|------|
@@ -113,7 +113,7 @@ Click **Include as pending below** after each entry, then create the target grou
 
 ---
 
-### Step 2 — Create `lb-private` (us-east-1)
+### Step 2 · Create `lb-private` (us-east-1)
 
 **EC2 → Load Balancers → Create → Network Load Balancer**
 
@@ -143,7 +143,7 @@ Click **Include as pending below** after each entry, then create the target grou
 | 1 | TCP | 80 | `port80-private` |
 | 2 | TLS | 443 | `port443-private` |
 
-**TLS listener — Secure listener settings:**
+**TLS listener - Secure listener settings:**
 
 | Setting | Value |
 |---------|-------|
@@ -168,7 +168,7 @@ Create the load balancer.
 
 ---
 
-### Step 3 — Create `lb-public` (us-east-1)
+### Step 3 · Create `lb-public` (us-east-1)
 
 **EC2 → Load Balancers → Create → Network Load Balancer**
 
@@ -197,23 +197,23 @@ Create the load balancer.
 | 1 | TCP | 80 | `port80-public` |
 | 2 | TLS | 443 | `port443-public` |
 
-**TLS listener — Secure listener settings:** same as `lb-private` above — import the `www.enta.pt` certificate.
+**TLS listener - Secure listener settings:** same as `lb-private` above - import the `www.enta.pt` certificate.
 
 Create the load balancer.
 
-> **Note:** Same as above — if creation fails, create with TCP:80 only and add TLS:443 after.
+> **Note:** Same as above - if creation fails, create with TCP:80 only and add TLS:443 after.
 
 ---
 
-## Part 2 — us-west-2 (angra-vpc)
+## Part 2 · us-west-2 (angra-vpc)
 
-### Step 1 — Create Target Groups
+### Step 1 · Create Target Groups
 
 Create two target groups in `us-west-2`.
 
 ---
 
-#### Target Group 1 — `port80-private`
+#### Target Group 1 · `port80-private`
 
 | Setting | Value |
 |---------|-------|
@@ -233,7 +233,7 @@ Create two target groups in `us-west-2`.
 
 ---
 
-#### Target Group 2 — `port443-private`
+#### Target Group 2 · `port443-private`
 
 | Setting | Value |
 |---------|-------|
@@ -253,7 +253,7 @@ Create two target groups in `us-west-2`.
 
 ---
 
-### Step 2 — Create `lb-private` (us-west-2)
+### Step 2 · Create `lb-private` (us-west-2)
 
 **Basic configuration:**
 
@@ -267,7 +267,7 @@ Create two target groups in `us-west-2`.
 | Subnet | `angra-subnet-private1-us-west-2a` (`172.16.128.0/20`) |
 | Private IPv4 address | Assigned from CIDR |
 
-> AWS may warn that the selected subnet is not a private subnet and that internet traffic could reach the load balancer. This is expected given the VPC layout — the security groups restrict access appropriately.
+> AWS may warn that the selected subnet is not a private subnet and that internet traffic could reach the load balancer. This is expected given the VPC layout - the security groups restrict access appropriately.
 
 **Security groups:**
 
@@ -283,7 +283,7 @@ Create two target groups in `us-west-2`.
 | 1 | TCP | 80 | `port80-private` |
 | 2 | TLS | 443 | `port443-private` |
 
-**TLS listener — Secure listener settings:**
+**TLS listener - Secure listener settings:**
 
 | Setting | Value |
 |---------|-------|
@@ -302,11 +302,11 @@ sudo cat /etc/easy-rsa/pki/issued/intranet.angra.local.crt
 
 Create the load balancer.
 
-> **Note:** Same as above — if creation fails, create with TCP:80 only and add TLS:443 after.
+> **Note:** Same as above - if creation fails, create with TCP:80 only and add TLS:443 after.
 
 ---
 
-## DNS — Route 53
+## DNS · Route 53
 
 After all load balancers are created, create CNAME records pointing to each NLB's DNS name.
 

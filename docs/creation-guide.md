@@ -5,13 +5,13 @@
 
 ## 1. VPCs
 
-Create three VPCs — two in `us-east-1` and one in `us-west-2`. Use the **VPC and more** creation wizard so subnets, route tables, and the S3 gateway endpoint are created automatically.
+Create three VPCs - two in `us-east-1` and one in `us-west-2`. Use the **VPC and more** creation wizard so subnets, route tables, and the S3 gateway endpoint are created automatically.
 
 > Do not modify pre-existing VPCs to reproduce the lab. Read the [reproduction notes](reproduction-notes.md) before provisioning.
 
 ---
 
-### `pdl-vpc` — us-east-1
+### `pdl-vpc` · us-east-1
 
 | Setting | Value |
 |---------|-------|
@@ -29,7 +29,7 @@ Create three VPCs — two in `us-east-1` and one in `us-west-2`. Use the **VPC a
 
 ---
 
-### `web-vpc` — us-east-1
+### `web-vpc` · us-east-1
 
 | Setting | Value |
 |---------|-------|
@@ -47,7 +47,7 @@ Create three VPCs — two in `us-east-1` and one in `us-west-2`. Use the **VPC a
 
 ---
 
-### `angra-vpc` — us-west-2
+### `angra-vpc` · us-west-2
 
 | Setting | Value |
 |---------|-------|
@@ -70,7 +70,7 @@ Create three VPCs — two in `us-east-1` and one in `us-west-2`. Use the **VPC a
 
 On competition day, the connectivity method between `pdl-vpc` and `angra-vpc` was confirmed as a **VPC Peering Connection**.
 
-The peering connects `PRIVATE-NET-1` of `pdl-vpc` (`10.0.8.0/24`) to `PRIVATE-NET-1` of `angra-vpc` (`172.16.128.0/20`) exclusively. Routing tables for both private subnets have **no default route** — only the explicit peering route.
+The peering connects `PRIVATE-NET-1` of `pdl-vpc` (`10.0.8.0/24`) to `PRIVATE-NET-1` of `angra-vpc` (`172.16.128.0/20`) exclusively. Routing tables for both private subnets have **no default route** - only the explicit peering route.
 
 > If you are recreating this with a Transit Gateway instead, the attachment and peering steps are similar but require two Transit Gateways (one per region) connected via a TGW peering attachment. Accept the peering request from the **receiving region** (not the one that initiated it).
 
@@ -108,7 +108,7 @@ Confirm the subscription via the email that arrives.
 
 Go back to the `s3notification` topic → **Edit → Access Policy**.
 
-Replace the default policy with one that allows S3 to publish to this topic. The policy should permit `sns:Publish` from the S3 service principal, scoped to your bucket's ARN as the source. The topic ARN is shown at the top of the topic page — update it accordingly.
+Replace the default policy with one that allows S3 to publish to this topic. The policy should permit `sns:Publish` from the S3 service principal, scoped to your bucket's ARN as the source. The topic ARN is shown at the top of the topic page - update it accordingly.
 
 Example structure:
 ```json
@@ -140,17 +140,17 @@ Example structure:
 | Event types | All object create events (`s3:ObjectCreated:*`) |
 | Destination | SNS Topic → `s3notification` |
 
-Test by uploading a file — an email notification should arrive at `[compemail]@enta.pt`.
+Test by uploading a file - an email notification should arrive at `[compemail]@enta.pt`.
 
 ---
 
 ## 4. EC2 Instances
 
-All instances use IAM Instance Profile: `LabInstanceProfile` — apply this to every machine without exception.
+All instances use IAM Instance Profile: `LabInstanceProfile` - apply this to every machine without exception.
 
 ---
 
-### `srv.pdl.local` — us-east-1
+### `srv.pdl.local` · us-east-1
 
 | Setting | Value |
 |---------|-------|
@@ -162,7 +162,7 @@ All instances use IAM Instance Profile: `LabInstanceProfile` — apply this to e
 | Volume | 30 GiB |
 | IAM Instance Profile | `LabInstanceProfile` |
 
-**Network interfaces — assign static private IPs:**
+**Network interfaces - assign static private IPs:**
 
 | Interface | Subnet | IP |
 |-----------|--------|----|
@@ -174,7 +174,7 @@ After launch, allocate and associate an **Elastic IP** to the public interface.
 
 ---
 
-### `cli.pdl.local` — us-east-1
+### `cli.pdl.local` · us-east-1
 
 | Setting | Value |
 |---------|-------|
@@ -191,7 +191,7 @@ The original notes call for an Elastic IP, but an address allocation alone does 
 
 ---
 
-### `dmzwin.pdl.local` — us-east-1
+### `dmzwin.pdl.local` · us-east-1
 
 | Setting | Value |
 |---------|-------|
@@ -206,7 +206,7 @@ The original notes call for an Elastic IP, but an address allocation alone does 
 
 ---
 
-### `dmzlux.pdl.local` — us-east-1
+### `dmzlux.pdl.local` · us-east-1
 
 | Setting | Value |
 |---------|-------|
@@ -221,7 +221,7 @@ The original notes call for an Elastic IP, but an address allocation alone does 
 
 ---
 
-### `srv.angra.local` — us-west-2
+### `srv.angra.local` · us-west-2
 
 | Setting | Value |
 |---------|-------|
@@ -244,7 +244,7 @@ Allocate and associate an **Elastic IP** after launch.
 
 ---
 
-### `intrawin.angra.local` — us-west-2
+### `intrawin.angra.local` · us-west-2
 
 | Setting | Value |
 |---------|-------|
@@ -259,7 +259,7 @@ Allocate and associate an **Elastic IP** after launch.
 
 ---
 
-### `intralux.angra.local` — us-west-2
+### `intralux.angra.local` · us-west-2
 
 | Setting | Value |
 |---------|-------|
@@ -274,7 +274,7 @@ Allocate and associate an **Elastic IP** after launch.
 
 ---
 
-### `cli.angra.local` — us-west-2
+### `cli.angra.local` · us-west-2
 
 | Setting | Value |
 |---------|-------|
@@ -303,7 +303,7 @@ The original notes include a peering route to `172.16.128.0/20` in the public ro
 |-------------|--------|
 | `172.16.128.0/20` | VPC Peering Connection |
 
-> No default route (`0.0.0.0/0`) on this table — intentional. See [Architecture Decisions](architecture-decisions.md).
+> No default route (`0.0.0.0/0`) on this table - intentional. See [Architecture Decisions](architecture-decisions.md).
 
 ### `angra-rtb-private1` (us-west-2)
 
@@ -311,18 +311,18 @@ The original notes include a peering route to `172.16.128.0/20` in the public ro
 |-------------|--------|
 | `10.0.8.0/24` | VPC Peering Connection |
 
-> No default route (`0.0.0.0/0`) on this table — intentional.
+> No default route (`0.0.0.0/0`) on this table - intentional.
 
 Configure subnet associations for each route table to match the correct subnet.
 
-### Troubleshooting — Connectivity Between Sites
+### Troubleshooting · Connectivity Between Sites
 
 If pings between `PRIVATE-NET-1` on each side are not working, check the following in order:
 
-1. **VPC Peering status** — confirm the connection shows `Active` in both regions
-2. **Route tables** — verify routes are present and pointing to the correct peering connection ID in both directions
-3. **Security groups** — confirm both instances allow the required ICMP traffic from the specific intended peer subnet
-4. **Inspect host-level routing separately** — direct VPC peering does not need a NAT instance or transit through another VPC. Check whether a client has a separate route through a gateway instance; do not broaden gateway firewall rules or enable IP forwarding simply to fix a direct peering route. See [AWS VPC peering behavior](https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html).
+1. **VPC Peering status** - confirm the connection shows `Active` in both regions
+2. **Route tables** - verify routes are present and pointing to the correct peering connection ID in both directions
+3. **Security groups** - confirm both instances allow the required ICMP traffic from the specific intended peer subnet
+4. **Inspect host-level routing separately** - direct VPC peering does not need a NAT instance or transit through another VPC. Check whether a client has a separate route through a gateway instance; do not broaden gateway firewall rules or enable IP forwarding simply to fix a direct peering route. See [AWS VPC peering behavior](https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html).
 
 ---
 
@@ -330,7 +330,7 @@ If pings between `PRIVATE-NET-1` on each side are not working, check the followi
 
 A single shared security group is used across most instances. Create it in each VPC.
 
-### General — All Instances
+### General · All Instances
 
 | Type | Protocol | Port | Source | Notes |
 |------|----------|------|--------|-------|
@@ -350,9 +350,9 @@ A single shared security group is used across most instances. Create it in each 
 
 ### ASG Security Group (`web-vpc`)
 
-Same as the general security group above but with **All Traffic** instead of MySQL-specific rules — the NLB needs to pass HTTP (80) and HTTPS (443) through.
+Same as the general security group above but with **All Traffic** instead of MySQL-specific rules - the NLB needs to pass HTTP (80) and HTTPS (443) through.
 
-### `srv.pdl.local` — Additional Inbound Rules
+### `srv.pdl.local` · Additional Inbound Rules
 
 | Type | Protocol | Port | Source | Notes |
 |------|----------|------|--------|-------|
@@ -362,7 +362,7 @@ Same as the general security group above but with **All Traffic** instead of MyS
 | RDP | TCP | 3389 | `YOUR_COMPETITION_IP/32` | RDP for `cli.pdl.local` (port-forwarded) |
 | Custom TCP | TCP | 3390 | `YOUR_COMPETITION_IP/32` | RDP for `dmzwin.pdl.local` (port-forwarded) |
 
-### `srv.angra.local` — Additional Inbound Rules
+### `srv.angra.local` · Additional Inbound Rules
 
 | Type | Protocol | Port | Source | Notes |
 |------|----------|------|--------|-------|

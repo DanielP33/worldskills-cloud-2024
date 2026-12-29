@@ -1,4 +1,4 @@
-# Reproduction notes — scope, costs, validation and teardown
+# Reproduction notes · scope, costs, validation and teardown
 
 This repository is a record of the WorldSkills Portugal 2024 cloud computing competition lab. The configuration guides reflect the contest scenario and time constraints. They are not an automated provisioning system, a live endpoint, a guarantee of modern AWS console compatibility, or a production security baseline.
 
